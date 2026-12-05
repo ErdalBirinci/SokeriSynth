@@ -1,0 +1,39 @@
+{
+  "name": "sokerisynth",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "An acoustic glucose monitor that turns CGM trends into calm musical intervals.",
+  "author": "Erdal Birinci",
+  "license": "MIT",
+  "homepage": "https://erdalbirinci.github.io/SokeriSynth/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ErdalBirinci/SokeriSynth.git"
+  },
+  "keywords": [
+    "cgm",
+    "glucose",
+    "sonification",
+    "web-audio",
+    "nightscout",
+    "accessibility"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.3"
+  }
+}
