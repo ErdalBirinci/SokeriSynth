@@ -354,7 +354,7 @@ export default function Landing({ onOpenMonitor }: LandingProps) {
                   </div>
                   <div className="map-row">
                     <dt>Urgency</dt>
-                    <dd>Pulse spacing from 1.5 s down to 0.48 s</dd>
+                    <dd>Base spacing 1.5 s to 0.48 s, scaled by density</dd>
                   </div>
                   <div className="map-row">
                     <dt>Out of range</dt>

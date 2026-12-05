@@ -86,8 +86,8 @@ The interactive ladder on the landing page lets you tap each row and hear the in
 | Input | Musical decision |
 | --- | --- |
 | **Direction** | Falls descend the ladder; rises climb it |
-| **Rate of change** | Signed semitone offset from the tonic, up to 19 semitones (~2.5 octaves) |
-| **Urgency** | Pulse spacing from 1.5 s down to 0.48 s at maximum urgency |
+| **Rate of change** | Signed semitone offset from the tonic, up to 19 semitones (about 1.6 octaves) |
+| **Urgency** | Base pulse spacing 1.5 s down to 0.48 s at maximum urgency, scaled by the density slider |
 | **Out of range** | A close, slightly detuned interval adds tension; a sub-octave anchors falls, an octave shimmer brightens rises |
 | **Steady and in range** | Silence — no note is scheduled |
 | **Timbre** | Additive partials, shared low-pass filter, generated plate reverb, gentle compression |
@@ -252,7 +252,7 @@ Silence requires both:
 glucose within [targetLow + 2, targetHigh - 2]
 ```
 
-The ladder is `[0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24]` semitones above A3.
+The ladder is `[0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24]` semitones above A3 — a little over two octaves of available material, with the trend using the first 19.
 
 ---
 
