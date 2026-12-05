@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { estimateVelocity, type Reading } from '../glucose';
 import type { ScenarioId, Settings, SourceId } from '../settings';
 import { DemoSource } from './demo';
+import { fetchJsonEntries } from './jsonFeed';
 import { fetchNightscoutEntries } from './nightscout';
 
 export type MonitorStatus = 'idle' | 'connecting' | 'live' | 'error';
@@ -27,6 +28,7 @@ const SEED_START: Record<ScenarioId, number> = {
 export const SOURCE_LABELS: Record<SourceId, string> = {
   demo: 'Built-in simulator',
   nightscout: 'Nightscout',
+  json: 'JSON feed',
   manual: 'Manual readings',
 };
 
@@ -116,13 +118,17 @@ export function useMonitor(
   }, [settings.source]);
 
   useEffect(() => {
-    if (settings.source !== 'nightscout') return;
-    if (!settings.nightscoutUrl.trim()) {
+    const remote = settings.source === 'nightscout' || settings.source === 'json';
+    if (!remote) return;
+
+    const target = settings.source === 'nightscout' ? settings.nightscoutUrl : settings.jsonUrl;
+    if (!target.trim()) {
       setStatus('idle');
       setError(null);
       return;
     }
 
+    const label = SOURCE_LABELS[settings.source];
     let cancelled = false;
     let timer: number | undefined;
     setStatus('connecting');
@@ -130,20 +136,19 @@ export function useMonitor(
 
     const load = async () => {
       try {
-        const entries = await fetchNightscoutEntries(
-          settings.nightscoutUrl,
-          settings.nightscoutToken,
-          72,
-        );
+        const entries =
+          settings.source === 'nightscout'
+            ? await fetchNightscoutEntries(settings.nightscoutUrl, settings.nightscoutToken, 72)
+            : await fetchJsonEntries(settings.jsonUrl, 72);
         if (cancelled) return;
         setReadings(entries.slice(-MAX_READINGS));
         setStatus('live');
         setError(null);
         setLastSync(Date.now());
-        emit({ kind: 'source', text: 'Nightscout connected.' });
+        emit({ kind: 'source', text: `${label} connected.` });
       } catch (caught) {
         if (cancelled) return;
-        const message = caught instanceof Error ? caught.message : 'Nightscout request failed.';
+        const message = caught instanceof Error ? caught.message : `${label} request failed.`;
         setStatus('error');
         setError(message);
         emit({ kind: 'error', text: message });
@@ -163,6 +168,7 @@ export function useMonitor(
     settings.source,
     settings.nightscoutUrl,
     settings.nightscoutToken,
+    settings.jsonUrl,
     settings.pollSeconds,
     retryToken,
     emit,

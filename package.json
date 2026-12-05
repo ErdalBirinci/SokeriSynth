@@ -1,7 +1,7 @@
 {
   "name": "sokerisynth",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "An acoustic glucose monitor that turns CGM trends into calm musical intervals.",
   "author": "Erdal Birinci",
@@ -22,14 +22,28 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:native": "tsc --noEmit && BUILD_TARGET=native vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "icons": "bun scripts/icons.mjs",
+    "native:sync": "bun run build:native && cap sync",
+    "native:add:android": "cap add android",
+    "native:add:ios": "cap add ios",
+    "native:open:android": "cap open android",
+    "native:open:ios": "cap open ios"
   },
   "dependencies": {
+    "@capacitor/core": "^9.1.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/cli": "^9.1.0",
+    "@capacitor/ios": "^9.1.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/bun": "^1.4.5",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
     "@vitejs/plugin-react": "^5.0.0",

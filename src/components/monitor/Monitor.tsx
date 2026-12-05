@@ -7,6 +7,7 @@ import { releaseWakeLock, requestWakeLock } from '../../lib/wakeLock';
 import { ArrowLeft, Play, Stop, WaveMark } from '../Icons';
 import ReaderPanel from './ReadingPanel';
 import SessionLog, { type LogEntry } from './SessionLog';
+import SessionSummary from './SessionSummary';
 import SonifyPanel, { type RailPulse } from './SonifyPanel';
 import SourcePanel from './SourcePanel';
 import TargetsPanel from './TargetsPanel';
@@ -114,8 +115,12 @@ export default function Monitor({ settings, update, onBack }: MonitorProps) {
       if (document.visibilityState === 'hidden' && listening) {
         pushLog({
           kind: 'info',
-          text: 'Tab hidden — browsers may throttle the audio scheduler until you return.',
+          text: 'Tab hidden — the worker keeps ticking, but browsers may suspend the audio context until you return.',
         });
+        return;
+      }
+      if (document.visibilityState === 'visible' && listening) {
+        void sonifier.current?.resume();
       }
     };
     document.addEventListener('visibilitychange', onVisibility);
@@ -253,6 +258,12 @@ export default function Monitor({ settings, update, onBack }: MonitorProps) {
               now={now}
             />
             <TrendChart
+              readings={readings}
+              low={settings.low}
+              high={settings.high}
+              unit={settings.unit}
+            />
+            <SessionSummary
               readings={readings}
               low={settings.low}
               high={settings.high}

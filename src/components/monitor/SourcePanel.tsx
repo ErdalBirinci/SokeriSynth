@@ -19,6 +19,7 @@ interface SourcePanelProps {
 const SOURCES: { id: SourceId; label: string }[] = [
   { id: 'demo', label: 'Simulator' },
   { id: 'nightscout', label: 'Nightscout' },
+  { id: 'json', label: 'JSON' },
   { id: 'manual', label: 'Manual' },
 ];
 
@@ -49,17 +50,25 @@ export default function SourcePanel({
   addManual,
   now,
 }: SourcePanelProps) {
-  const [url, setUrl] = useState(settings.nightscoutUrl);
-  const [token, setToken] = useState(settings.nightscoutToken);
+  const [nsUrl, setNsUrl] = useState(settings.nightscoutUrl);
+  const [nsToken, setNsToken] = useState(settings.nightscoutToken);
+  const [feedUrl, setFeedUrl] = useState(settings.jsonUrl);
   const [manual, setManual] = useState('');
 
   useEffect(() => {
-    setUrl(settings.nightscoutUrl);
-    setToken(settings.nightscoutToken);
-  }, [settings.nightscoutUrl, settings.nightscoutToken]);
+    setNsUrl(settings.nightscoutUrl);
+    setNsToken(settings.nightscoutToken);
+    setFeedUrl(settings.jsonUrl);
+  }, [settings.nightscoutUrl, settings.nightscoutToken, settings.jsonUrl]);
+
+  const isRemote = settings.source === 'nightscout' || settings.source === 'json';
 
   const connect = () => {
-    update({ nightscoutUrl: url.trim(), nightscoutToken: token.trim() });
+    if (settings.source === 'nightscout') {
+      update({ nightscoutUrl: nsUrl.trim(), nightscoutToken: nsToken.trim() });
+    } else {
+      update({ jsonUrl: feedUrl.trim() });
+    }
     onRetry();
   };
 
@@ -117,40 +126,64 @@ export default function SourcePanel({
           </>
         )}
 
-        {settings.source === 'nightscout' && (
+        {isRemote && (
           <>
             <div className="source-fields">
+              {settings.source === 'nightscout' ? (
+                <>
+                  <div className="field">
+                    <label htmlFor="ns-url">Nightscout URL</label>
+                    <input
+                      id="ns-url"
+                      className="input input--mono"
+                      type="url"
+                      inputMode="url"
+                      placeholder="https://your-site.nightscout.cloud"
+                      value={nsUrl}
+                      onChange={(event) => setNsUrl(event.target.value)}
+                      autoComplete="off"
+                      spellCheck={false}
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="ns-token">Access token</label>
+                    <input
+                      id="ns-token"
+                      className="input input--mono"
+                      type="password"
+                      placeholder="optional for public sites"
+                      value={nsToken}
+                      onChange={(event) => setNsToken(event.target.value)}
+                      autoComplete="off"
+                    />
+                    <small>Stored in this browser only. Never sent anywhere else.</small>
+                  </div>
+                </>
+              ) : (
+                <div className="field">
+                  <label htmlFor="feed-url">Feed URL</label>
+                  <input
+                    id="feed-url"
+                    className="input input--mono"
+                    type="url"
+                    inputMode="url"
+                    placeholder="https://example.com/glucose.json"
+                    value={feedUrl}
+                    onChange={(event) => setFeedUrl(event.target.value)}
+                    autoComplete="off"
+                    spellCheck={false}
+                  />
+                  <small>
+                    Returns <code>{'[{ "t": 1730000000000, "g": 118 }]'}</code>, Nightscout
+                    entries, or any of those inside <code>readings</code>.
+                  </small>
+                </div>
+              )}
+
               <div className="field">
-                <label htmlFor="ns-url">Nightscout URL</label>
-                <input
-                  id="ns-url"
-                  className="input input--mono"
-                  type="url"
-                  inputMode="url"
-                  placeholder="https://your-site.nightscout.cloud"
-                  value={url}
-                  onChange={(event) => setUrl(event.target.value)}
-                  autoComplete="off"
-                  spellCheck={false}
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="ns-token">Access token</label>
-                <input
-                  id="ns-token"
-                  className="input input--mono"
-                  type="password"
-                  placeholder="optional for public sites"
-                  value={token}
-                  onChange={(event) => setToken(event.target.value)}
-                  autoComplete="off"
-                />
-                <small>Stored in this browser only. Never sent anywhere else.</small>
-              </div>
-              <div className="field">
-                <label htmlFor="ns-poll">Poll interval</label>
+                <label htmlFor="poll">Poll interval</label>
                 <select
-                  id="ns-poll"
+                  id="poll"
                   className="input"
                   value={settings.pollSeconds}
                   onChange={(event) => update({ pollSeconds: Number(event.target.value) })}
@@ -178,7 +211,9 @@ export default function SourcePanel({
             ) : status === 'live' ? (
               <div className="connect-status" data-tone="ok">
                 <Check size={13} />
-                Reading entries from your Nightscout site.
+                {settings.source === 'nightscout'
+                  ? 'Reading entries from your Nightscout site.'
+                  : 'Reading entries from your JSON feed.'}
               </div>
             ) : (
               <div className="connect-status">
@@ -188,8 +223,18 @@ export default function SourcePanel({
             )}
 
             <p className="cors-note">
-              The request is made from this page, so your Nightscout site must allow CORS for this
-              origin. Use an access token rather than <code>API_SECRET</code>.
+              {settings.source === 'nightscout' ? (
+                <>
+                  The request is made from this page, so your Nightscout site must allow CORS for
+                  this origin. Use an access token rather than <code>API_SECRET</code>.
+                </>
+              ) : (
+                <>
+                  The request is made from this page, so the feed must allow CORS for this origin.
+                  Times may be ISO strings or epoch milliseconds; mmol/L values are converted
+                  automatically.
+                </>
+              )}
             </p>
           </>
         )}

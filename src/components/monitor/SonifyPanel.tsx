@@ -203,8 +203,8 @@ export default function SonifyPanel({
       </div>
 
       <p className="son-hint">
-        Silence means steady and in range. Keep this tab visible: browsers throttle hidden tabs, and
-        the look-ahead scheduler will pause.
+        Silence means steady and in range. Keep this tab visible: a worker keeps the beat, but
+        browsers may still suspend audio in a hidden tab.
       </p>
     </section>
   );

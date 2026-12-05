@@ -1,6 +1,6 @@
 import type { VoiceId } from './audio/voices';
 
-export type SourceId = 'demo' | 'nightscout' | 'manual';
+export type SourceId = 'demo' | 'nightscout' | 'json' | 'manual';
 export type ScenarioId = 'steady' | 'drift-down' | 'drift-up' | 'rollercoaster' | 'hypo' | 'hyper';
 export type UnitId = 'mg/dL' | 'mmol/L';
 
@@ -14,6 +14,7 @@ export interface Settings {
   source: SourceId;
   nightscoutUrl: string;
   nightscoutToken: string;
+  jsonUrl: string;
   pollSeconds: number;
   scenario: ScenarioId;
   unit: UnitId;
@@ -29,6 +30,7 @@ export const DEFAULT_SETTINGS: Settings = {
   source: 'demo',
   nightscoutUrl: '',
   nightscoutToken: '',
+  jsonUrl: '',
   pollSeconds: 60,
   scenario: 'steady',
   unit: 'mg/dL',

@@ -1,3 +1,4 @@
+import { TickClock } from './clock';
 import { degreeForVelocity, intervalFor, semitoneToFrequency, urgencyFor } from './scale';
 import { VOICES, type VoiceId } from './voices';
 
@@ -25,15 +26,17 @@ const SILENT_VELOCITY = 0.12;
  *
  * A look-ahead scheduler places notes on the Web Audio clock (never on
  * setTimeout's clock), which keeps the pulse steady while the main thread
- * renders the UI. Notes are additive sine/triangle partials through a shared
- * low-pass filter, with a generated plate reverb for space.
+ * renders the UI. Ticks arrive from a Web Worker so a hidden tab does not
+ * starve the scheduler, though browsers may still suspend the context. Notes
+ * are additive sine/triangle partials through a shared low-pass filter, with a
+ * generated plate reverb for space.
  */
 export class Sonifier {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
   private filter: BiquadFilterNode | null = null;
   private wet: GainNode | null = null;
-  private timer: number | null = null;
+  private clock = new TickClock(80);
   private nextTime = 0;
   private smoothedVelocity = 0;
   private started = false;
@@ -76,17 +79,12 @@ export class Sonifier {
     this.smoothedVelocity = this.state.velocity;
     this.nextTime = ctx.currentTime + 0.12;
     this.applyMasterGain();
-    if (this.timer === null) {
-      this.timer = window.setInterval(() => this.tick(), 80);
-    }
+    this.clock.start(() => this.tick());
   }
 
   async stop(): Promise<void> {
     this.started = false;
-    if (this.timer !== null) {
-      window.clearInterval(this.timer);
-      this.timer = null;
-    }
+    this.clock.stop();
     if (this.ctx && this.master) {
       const now = this.ctx.currentTime;
       this.master.gain.cancelScheduledValues(now);
@@ -118,11 +116,20 @@ export class Sonifier {
   }
 
   async dispose(): Promise<void> {
-    if (this.timer !== null) window.clearInterval(this.timer);
-    this.timer = null;
+    this.clock.dispose();
     this.started = false;
     if (this.ctx && this.ctx.state !== 'closed') await this.ctx.close();
     this.ctx = null;
+  }
+
+  /**
+   * Wake the context when the tab becomes visible again. Chrome suspends audio
+   * in a hidden tab even while the worker keeps ticking; resuming here keeps
+   * the next pulse on time instead of scheduling into a frozen clock.
+   */
+  async resume(): Promise<void> {
+    if (!this.ctx || !this.started) return;
+    if (this.ctx.state === 'suspended') await this.ctx.resume();
   }
 
   private build(): void {

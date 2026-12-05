@@ -60,7 +60,8 @@ export function semitoneToFrequency(semitone: number): number {
   return A3 * Math.pow(2, semitone / 12);
 }
 
-const NOTE_NAMES = ['A', 'A♯', 'B', 'C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯'];
+// Indexed by MIDI pitch class, where 0 is C and 9 is A.
+const NOTE_NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
 
 export interface NoteInfo {
   name: string;
