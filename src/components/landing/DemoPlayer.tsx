@@ -126,7 +126,6 @@ export default function DemoPlayer() {
       className={`demo${playing ? ' is-playing' : ''}`}
       onClick={() => void toggle()}
       aria-pressed={playing}
-      aria-label={playing ? 'Stop the sonification demo' : 'Play the 16 second sonification demo'}
     >
       <span className="demo-icon">{playing ? <Stop size={15} /> : <Pulse size={18} />}</span>
       <span className="demo-body">

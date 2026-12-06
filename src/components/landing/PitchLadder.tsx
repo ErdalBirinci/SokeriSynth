@@ -49,11 +49,6 @@ export default function PitchLadder() {
               row.semitone === null ? ' is-silent' : ''
             }`}
             onClick={() => void play(row)}
-            aria-label={
-              row.semitone === null
-                ? 'Steady: the monitor stays silent'
-                : `${row.label}: play ${row.note}`
-            }
           >
             <span className="ladder-label">{row.label}</span>
             <span
