@@ -39,9 +39,20 @@ export default function App() {
     window.location.hash = '#/';
   }, []);
 
-  return route === 'monitor' ? (
-    <Monitor settings={settings} update={update} onBack={openLanding} />
-  ) : (
-    <Landing onOpenMonitor={openMonitor} />
+  return (
+    <>
+      {route === 'monitor' ? (
+        <Monitor settings={settings} update={update} onBack={openLanding} />
+      ) : (
+        <Landing onOpenMonitor={openMonitor} />
+      )}
+      <a
+        className="family-link"
+        href="https://erdalbirinci.github.io/SokeriLabs/"
+        aria-label="Sokeri Labs home"
+      >
+        <span aria-hidden="true">←</span> Sokeri Labs
+      </a>
+    </>
   );
 }
