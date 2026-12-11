@@ -739,7 +739,8 @@ export default function Landing({ onOpenMonitor }: LandingProps) {
           <div className="footer-bottom">
             <span>
               © 2026 SokeriSynth · MIT licensed ·{' '}
-              <a href="https://erdalbirinci.github.io/SokeriLabs/">Sokeri Labs</a>
+              <a href="https://erdalbirinci.github.io/SokeriLabs/">Sokeri Labs</a> ·{' '}
+              <a href="https://erdalbirinci.github.io/SokeriLabs/privacy.html">Privacy</a>
             </span>
             <span className="mono">Web Audio API · React · Static build</span>
           </div>
