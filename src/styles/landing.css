@@ -1163,7 +1163,7 @@
 
 /* footer */
 .footer {
-  padding: 66px 0 40px;
+  padding: 66px 0 64px;
   border-top: 1px solid var(--line);
   margin-top: 88px;
 }
@@ -1320,7 +1320,11 @@
   }
 
   .hero {
-    padding: 52px 0 66px;
+    padding: 52px 0 32px;
+  }
+
+  .hero-visual {
+    padding-bottom: 0;
   }
 
   .hero-actions {

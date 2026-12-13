@@ -1,3 +1,5 @@
+@import './fonts.css';
+
 /* The way back to the family, visible on the landing page and in the monitor. */
 .family-link {
   position: fixed;
@@ -282,6 +284,14 @@ a {
 
 .skip-link:focus-visible {
   top: 16px;
+}
+
+@media (max-width: 720px) {
+  /* The family link is fixed and covers page content on a narrow screen.
+     The landing and monitor footers already carry a Sokeri Labs link. */
+  .family-link {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

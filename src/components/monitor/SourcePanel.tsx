@@ -80,7 +80,7 @@ export default function SourcePanel({
   };
 
   return (
-    <section className="panel" aria-label="Data source">
+    <section className="panel source-panel" id="data-source" tabIndex={-1} aria-label="Data source">
       <div className="panel-head">
         <span className="panel-title">
           <Link size={15} />

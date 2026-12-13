@@ -26,6 +26,14 @@ const STATUS_TEXT: Record<string, string> = {
   idle: 'Waiting',
 };
 
+// The top bar must fit a phone, so the chip uses a short label there.
+const SHORT_SOURCE: Record<string, string> = {
+  demo: 'Simulator',
+  nightscout: 'Nightscout',
+  json: 'JSON',
+  manual: 'Manual',
+};
+
 export default function Monitor({ settings, update, onBack }: MonitorProps) {
   const [listening, setListening] = useState(false);
   const [pulses, setPulses] = useState<RailPulse[]>([]);
@@ -189,7 +197,12 @@ export default function Monitor({ settings, update, onBack }: MonitorProps) {
       <header className="mon-top">
         <div className="shell mon-top-inner">
           <div className="mon-brand">
-            <button type="button" className="mon-back" onClick={onBack}>
+            <button
+              type="button"
+              className="mon-back"
+              onClick={onBack}
+              aria-label="Back to the overview page"
+            >
               <ArrowLeft size={15} />
               Overview
             </button>
@@ -212,6 +225,23 @@ export default function Monitor({ settings, update, onBack }: MonitorProps) {
           </div>
 
           <div className="mon-top-right">
+            <button
+              type="button"
+              className="source-chip"
+              aria-label={`Data source: ${SOURCE_LABELS[settings.source]}. Change the source.`}
+              onClick={() => {
+                document
+                  .getElementById('data-source')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                document.getElementById('data-source')?.focus({ preventScroll: true })
+              }}
+            >
+              <i aria-hidden />
+              <span className="source-chip-full">{SOURCE_LABELS[settings.source]}</span>
+              <span className="source-chip-short">
+                {SHORT_SOURCE[settings.source] ?? SOURCE_LABELS[settings.source]}
+              </span>
+            </button>
             <span className="status-pill" data-status={status}>
               <i />
               {statusText}
@@ -303,7 +333,10 @@ export default function Monitor({ settings, update, onBack }: MonitorProps) {
             <strong>Not a medical device.</strong> Keep your CGM alarms on and never make treatment
             decisions from a tone.
           </span>
-          <span className="mono">SokeriSynth · local session</span>
+          <span className="mono">
+            SokeriSynth · local session ·{' '}
+            <a href="https://erdalbirinci.github.io/SokeriLabs/">Sokeri Labs</a>
+          </span>
         </footer>
       </main>
     </div>
