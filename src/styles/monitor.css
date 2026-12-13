@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------- monitor */
 .monitor {
   min-height: 100vh;
-  padding-bottom: 40px;
+  padding-bottom: 64px;
   background:
     radial-gradient(760px 340px at 88% -4%, rgba(176, 205, 189, 0.24), transparent 70%),
     var(--paper);
@@ -29,13 +29,57 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
+  margin-left: -10px;
+  padding: 0 10px;
+  border-radius: 999px;
   font-size: 13px;
   color: var(--muted);
-  padding: 6px 2px;
 }
 
 .mon-back:hover {
   color: var(--ink);
+  background: var(--paper-2);
+}
+
+.source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.source-chip:hover {
+  border-color: var(--line-strong);
+  background: var(--paper-2);
+}
+
+.source-chip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-2);
+}
+
+.source-panel {
+  scroll-margin-top: 84px;
+}
+
+.source-panel:focus {
+  outline: none;
+}
+
+.source-panel:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
 }
 
 .mon-brand {
@@ -1343,5 +1387,31 @@ input[type='range']::-moz-range-thumb {
   .mon-foot {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+.mon-foot a {
+  color: var(--brand-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.source-chip-short {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  /* The fixed family pill is hidden here, so the top bar needs the room. */
+  .mon-brand .brand,
+  .mon-brand > span[aria-hidden] {
+    display: none;
+  }
+
+  .source-chip-full {
+    display: none;
+  }
+
+  .source-chip-short {
+    display: inline;
   }
 }

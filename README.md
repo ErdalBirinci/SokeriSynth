@@ -359,7 +359,7 @@ It expects Nightscout's standard entries array (`sgv`, `date`), sorts ascending 
 - **In-memory readings.** Readings are discarded on reload. Nothing about them is written to storage or to the offline cache.
 - **Offline cache.** The service worker stores the app shell and static assets under a versioned cache name. It never sees a reading, a token or a setting.
 - **Direct requests.** Nightscout requests go from your browser to the URL you entered. The app's own origin never receives them.
-- **Fonts.** Google Fonts are loaded from `fonts.googleapis.com`; the app works without them using system fallbacks. Self-host the fonts if you need a fully offline build.
+- **Fonts.** Inter, Instrument Serif and JetBrains Mono are served from this origin in `src/assets/fonts` (SIL Open Font License), so the page makes no third-party request and keeps its type offline.
 
 ---
 
@@ -421,7 +421,7 @@ The Vite base path is `/SokeriSynth/`. If you rename the repository, update `bas
 
 - Visit the site once while online, then it opens without a network.
 - Install it from the browser's **Install app** / **Add to Home Screen** action. The manifest is standalone, with `any` and `maskable` icons generated from `public/icon.svg` by `bun run icons`.
-- Google Fonts stay cross-origin and are not cached by the worker; the app falls back to system fonts offline.
+- Fonts are same-origin assets, so the worker caches them with the rest of the shell and the app keeps its type offline.
 - Readings and settings are untouched by the cache. Nothing about a session is stored.
 - The worker is registered only in production web builds; native builds skip it.
 
@@ -585,8 +585,7 @@ Automated tests cover the deterministic layer; this manual pass covers what only
 2. **A second voice layer** for long sessions: an optional slow ambient pad that follows the tonic without masking the trend.
 3. **Accessible announcement mode** with a user-chosen cadence and plain-language trend summaries.
 4. **Dexcom Share and LibreLinkUp adapters** behind the same normalisation as the JSON feed (both need a proxy because of CORS and credentials).
-5. **Self-hosted fonts** so the offline build does not depend on Google Fonts.
-6. **Real background audio in the native wrapper**: an audio session category, an iOS background mode entitlement and a foreground service on Android.
+5. **Real background audio in the native wrapper**: an audio session category, an iOS background mode entitlement and a foreground service on Android.
 
 Contributions that respect the core idea — sound as information, silence as success — are welcome.
 
